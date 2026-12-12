@@ -15,6 +15,7 @@ class AttendanceLinkedList:
 
     def __init__(self):
         self.head = None
+        self.tail = None
         self.counter_id = 1
 
     def tambah_log(self, nim, nama, kelas, status, waktu):
@@ -25,13 +26,10 @@ class AttendanceLinkedList:
 
         if self.head is None:
             self.head = node_baru
-            return node_baru
+        else:
+            self.tail.next = node_baru
 
-        node_sekarang = self.head
-        while node_sekarang.next is not None:
-            node_sekarang = node_sekarang.next
-
-        node_sekarang.next = node_baru
+        self.tail = node_baru
         return node_baru
 
     def cari_log_by_id(self, log_id):
